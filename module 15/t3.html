@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Delegation</title>
+</head>
+<body>
+
+    <h2>Choose a Subject</h2>
+
+    <div id="menu">
+
+        <button data-name="HTML">HTML</button>
+
+        <button data-name="CSS">CSS</button>
+
+        <button data-name="JavaScript">JavaScript</button>
+
+    </div>
+
+    <p id="result"></p>
+
+    <script>
+        const menu = document.getElementById("menu");
+
+        menu.addEventListener("click", function(event) {
+
+            const button = event.target.closest("button");
+
+            if (!button || !menu.contains(button)) {
+                return;
+            }
+
+            document.getElementById("result").textContent =
+                "You selected: " + button.dataset.name;
+
+        });
+    </script>
+
+</body>
+</html>

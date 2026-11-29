@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Show Hide Password</title>
+</head>
+<body>
+
+    <h2>Password</h2>
+
+    <input type="password" id="password">
+
+    <br><br>
+
+    <input type="checkbox" id="showPassword">
+    <label>Show Password</label>
+
+    <script>
+        const password =
+            document.getElementById("password");
+
+        const checkbox =
+            document.getElementById("showPassword");
+
+        checkbox.addEventListener("change", function() {
+
+            if (checkbox.checked) {
+                password.type = "text";
+            } else {
+                password.type = "password";
+            }
+
+        });
+    </script>
+
+</body>
+</html>
