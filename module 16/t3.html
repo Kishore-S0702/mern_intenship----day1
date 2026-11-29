@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Session Storage Form</title>
+</head>
+<body>
+
+    <h2>Student Form</h2>
+
+    <label>Name:</label>
+    <input type="text" id="name">
+
+    <br><br>
+
+    <label>Department:</label>
+    <input type="text" id="dept">
+
+    <script>
+        const name = document.getElementById("name");
+        const dept = document.getElementById("dept");
+
+        // Restore saved values
+        name.value = sessionStorage.getItem("name") || "";
+        dept.value = sessionStorage.getItem("dept") || "";
+
+        // Save values when user types
+        name.addEventListener("input", function() {
+            sessionStorage.setItem("name", name.value);
+        });
+
+        dept.addEventListener("input", function() {
+            sessionStorage.setItem("dept", dept.value);
+        });
+    </script>
+
+</body>
+</html>
