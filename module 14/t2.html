@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Character Counter</title>
+</head>
+
+<body>
+
+    <h2>Live Character Counter</h2>
+
+    <textarea id="message"
+        placeholder="Type something here..."></textarea>
+
+    <p id="count">Characters: 0</p>
+
+    <script>
+        const message = document.getElementById("message");
+        const count = document.getElementById("count");
+
+        message.addEventListener("input", function() {
+            count.textContent =
+                "Characters: " + message.value.length;
+        });
+    </script>
+
+</body>
+</html>
