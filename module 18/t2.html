@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loading Example</title>
+</head>
+<body>
+
+    <h2>User Data</h2>
+    <p id="message">Click the button</p>
+
+    <button onclick="getUsers()">Load Users</button>
+
+    <script>
+        async function getUsers() {
+            const message = document.getElementById("message");
+
+            message.textContent = "Loading...";
+
+            try {
+                const response = await fetch(
+                    "https://jsonplaceholder.typicode.com/users"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Something went wrong!");
+                }
+
+                const users = await response.json();
+
+                message.textContent =
+                    "Successfully loaded " + users.length + " users.";
+
+            } catch (error) {
+                message.textContent = "Failed to load data!";
+            }
+        }
+    </script>
+
+</body>
+</html>
